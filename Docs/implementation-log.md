@@ -13,6 +13,16 @@
 
 ---
 
+## 2026-05-31 - Next/Supabase template uitgewerkt
+- Wat: Next.js/Supabase/Vercel app-skeleton toegevoegd met auth routes, Supabase helpers, RLS migration en Playwright smoke tests.
+- Wat: Project Accelerator fase 4, tech-stack interview, templates en build-ready checklist gekoppeld aan de standaard template-stack.
+- Wat: install/build/test flow geverifieerd met `pnpm lint`, `pnpm typecheck`, `pnpm build` en `pnpm test:e2e`.
+
+## 2026-05-31 - Next Supabase template-plan
+- Wat: Vercel/Supabase starter en bestaande accelerator-structuur beoordeeld.
+- Wat: plan opgesteld om deze repo uit te breiden tot herbruikbare Next.js/Supabase/Vercel template.
+- Volgende stap: beslissen of de app-skeleton direct in root komt of als aparte template-laag wordt gegenereerd.
+
 ## 2026-05-31 - NewDefault documentatie toegevoegd
 - Wat: `Docs/NewDefault/` aangemaakt met brand notes, originele bronnen en opgeschoonde logo-assets.
 - Wat: `Docs/NewDefault/design-system.html` toegevoegd als visuele preview voor NewDefault-voorstellen en agency-assets.

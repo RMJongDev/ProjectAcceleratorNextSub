@@ -17,8 +17,11 @@
 
 ## technical-design.md
 - [ ] Tech-stack tabel volledig — versies erbij
+- [ ] Template-fit vastgelegd: default Next/Supabase/Vercel of bewuste afwijking
 - [ ] Architectuurdiagram ASCII
 - [ ] Folderstructuur
+- [ ] Environment variables tabel ingevuld
+- [ ] Supabase schema + RLS-strategie ingevuld
 - [ ] API-contracten of -schema
 - [ ] Auth-flow vastgelegd
 - [ ] Secrets-management vastgelegd
@@ -38,6 +41,16 @@
 - [ ] `Docs/Testing/TestsPlaywright/` bevat minstens één geautomatiseerd test-plan of `.spec`-script voor de happy paths
 - [ ] `Docs/Testing/TestsHuman/` bevat minstens één handmatig test-script dat een niet-technische stakeholder kan uitvoeren
 - [ ] Beide dekken de MVP-flows uit `functional-design.md`
+
+## Next/Supabase template-skeleton
+- [ ] `package.json` scripts passen bij het project (`dev`, `build`, `lint`, `typecheck`, `test:e2e`)
+- [ ] `.env.example` bevat alle benodigde keys zonder echte secrets
+- [ ] `src/lib/supabase/client.ts`, `server.ts` en `proxy.ts` passen bij de gekozen auth-flow
+- [ ] Protected routes staan in `src/proxy.ts` of route-level checks
+- [ ] `supabase/migrations/` bevat MVP-tabellen + RLS policies
+- [ ] `src/lib/database.types.ts` is gegenereerd of als TODO/open punt gemarkeerd
+- [ ] `tests/e2e/` bevat smoke tests voor home, auth en protected routes
+- [ ] Vercel/Supabase redirect URLs zijn gedocumenteerd
 
 ## .claude / skills check
 - [ ] `.agents/skills/brand-guidelines/SKILL.md` is ingevuld (geen TODO meer)

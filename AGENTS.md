@@ -1,13 +1,15 @@
-# Project Kickstart
+# Project Accelerator Next/Supabase
 
-Template repo voor het opstarten van een nieuw softwareproject. Kloon deze repo, open Claude Code of Codex in de kopie, en zeg **"start nieuw project"**. De [project-accelerator](.agents/skills/project-accelerator/SKILL.md) skill begeleidt het proces in vier fasen.
+Template repo voor het opstarten van een nieuw softwareproject in de standaard New Default-stack: Next.js, Supabase, Vercel, Tailwind, TypeScript en Playwright. Kloon deze repo, open Claude Code of Codex in de kopie, en zeg **"start nieuw project"**. De [project-accelerator](.agents/skills/project-accelerator/SKILL.md) skill begeleidt het proces in vier fasen.
 
 ## Hoe te gebruiken
 
 1. Kloon deze repo naar een nieuwe project-folder.
-2. Open Claude Code of Codex in die folder.
-3. Zeg: **"start nieuw project"** of **"werk aan de project accelerator"**.
-4. Volg de fasen. De AI-assistent vult `Docs/` en de gedeelde `.agents/skills/` stap voor stap met je in.
+2. Kopieer `.env.example` naar `.env.local` en vul Supabase keys zodra er een project is.
+3. Run `pnpm install` en `pnpm dev` om de app-skeleton te starten.
+4. Open Claude Code of Codex in die folder.
+5. Zeg: **"start nieuw project"** of **"werk aan de project accelerator"**.
+6. Volg de fasen. De AI-assistent vult `Docs/`, `.agents/skills/` en waar nodig de app-skeleton stap voor stap met je in.
 
 ## Structuur
 
@@ -19,6 +21,12 @@ Template repo voor het opstarten van een nieuw softwareproject. Kloon deze repo,
   - `skill-writer/` - wordt gebruikt als er onderweg een nieuwe skill nodig is.
 - `.claude/skills/` - symlink of junction naar `.agents/skills/`, zodat skills niet kunnen driften.
 - `.claude/` - overige Claude Code configuratie (agents, rules, commands, hooks, docs).
+- `src/` - Next.js App Router app-skeleton:
+  - `src/app/` - routes, layouts, auth confirm/error, dashboard.
+  - `src/components/` - herbruikbare layout- en UI-componenten.
+  - `src/lib/supabase/` - browser/server/proxy clients voor Supabase SSR auth.
+- `supabase/` - migraties en seed-data voor lokale/remote Supabase.
+- `tests/e2e/` - Playwright smoke/regressietests.
 - `Docs/` - projectdocumentatie:
   - `implementation-log.md` - sessielog (zie hieronder)
   - `backlog.md` - epics + user stories
@@ -29,16 +37,22 @@ Template repo voor het opstarten van een nieuw softwareproject. Kloon deze repo,
   - `Proposal/` - klantvoorstel
   - `Testing/TestsPlaywright/` - geautomatiseerde e2e-test-plannen + scripts
   - `Testing/TestsHuman/` - handmatige test-scripts voor niet-technische stakeholders
+  - `Template/` - technische template-keuzes en projectstart-runbook
   - `Archive/` - gearchiveerde docs
 
 ## Conventies
 
+- Standaard runtime: Next.js App Router + Supabase Auth/Postgres + Vercel + Tailwind + shadcn-compatible componenten.
+- Package manager: pnpm. Gebruik Node.js Active LTS.
 - Team-config in `settings.json`, persoonlijk in `settings.local.json` (gitignored).
 - `AGENTS.md` en `.agents/skills/` zijn de bron van waarheid voor gedeelde instructies en skills.
 - `CLAUDE.md` bevat alleen `@AGENTS.md`; `.claude/skills/` verwijst naar `.agents/skills/`.
 - Elke skill: `.agents/skills/<naam>/SKILL.md` - nooit dieper genest.
 - Elke agent: een `.md` in `.claude/agents/`.
 - Documenten Nederlands, code Engels, diagrammen ASCII art, default UI darkmode.
+- Secrets nooit committen. Nieuwe env vars altijd toevoegen aan `.env.example` en `Docs/dependencies.md`.
+- Supabase service-role keys blijven server-only en komen nooit in client components terecht.
+- Bescherm data met Supabase RLS; Next.js route checks zijn aanvullend, niet de bron van waarheid.
 - Detail: zie [.agents/skills/project-accelerator/references/house-style.md](.agents/skills/project-accelerator/references/house-style.md).
 
 ## Implementation log - verplicht

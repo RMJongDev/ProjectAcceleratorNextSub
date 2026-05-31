@@ -3,43 +3,53 @@
 > **Doel:** definitieve technische keuzes voor `technical-design.md`. Wat hier vastligt is wat we bouwen.
 >
 > **Hoe te gebruiken:** stel ALLE vragen in één bericht. 🔴 = blokkerend, 🟡 = mag later.
+>
+> **Default voor New Default webapps:** stel eerst de Next.js/Supabase/Vercel-template voor uit `references/next-supabase-template.md`. Vraag daarna alleen door waar het project afwijkt of meer detail nodig heeft.
+
+## 🧭 Template-fit
+🔴 Past dit project in de standaard Next.js + Supabase + Vercel stack?
+🔴 Zijn er redenen om af te wijken (enterprise SSO, zware background jobs, bestaande backend, compliance, on-prem, budget)?
+🟡 Moet de template ook later als SaaS/subscription basis kunnen doorgroeien?
 
 ## 🖥️ Frontend
-🔴 Framework + versie (Next.js 15, Vite + React, Astro, …)?
-🔴 Styling (Tailwind, CSS modules, vanilla, …)?
-🔴 Component library (eigen, shadcn, MUI, …)?
+🔴 Framework + versie (default: Next.js App Router, actuele major)?
+🔴 Styling (default: Tailwind, darkmode)?
+🔴 Component library (default: shadcn-compatible primitives + lucide)?
 🔴 State management (Zustand, Redux, Tanstack Query, server state alleen)?
 🟡 SSR / SSG / CSR / hybride?
 
 ## 🔧 Backend
-🔴 Stack (Node, Bun, Python, Go, .NET, …)?
-🔴 Framework (Next API routes, Express, FastAPI, NestJS, …)?
+🔴 Stack (default: Node.js Active LTS)?
+🔴 Framework (default: Next.js Server Actions + Route Handlers)?
 🔴 ORM (Prisma, Drizzle, SQLAlchemy, …)?
 🔴 API-stijl (REST, GraphQL, tRPC, RPC)?
 
 ## 🗄️ Database
-🔴 Type (Postgres, MySQL, SQLite, Mongo, …)?
-🔴 Hosting (Supabase, Neon, RDS, eigen VPS, …)?
-🔴 Migration tooling?
+🔴 Type (default: Postgres)?
+🔴 Hosting (default: Supabase)?
+🔴 Migration tooling (default: Supabase migrations)?
+🔴 Welke tabellen, RLS policies en generated types zijn MVP?
 🟡 Backups & retention?
 
 ## 🔐 Auth
-🔴 Provider (NextAuth/Auth.js, Clerk, Supabase Auth, eigen, …)?
+🔴 Provider (default: Supabase Auth)?
 🔴 Methodes (e-mail/pwd, OAuth providers, SSO, magic link)?
-🔴 Sessie-strategie (cookies, JWT)?
+🔴 Sessie-strategie (default: cookie-based SSR via `@supabase/ssr`)?
+🔴 Welke routes zijn publiek, protected of role-based?
 🟡 MFA?
 
 ## ☁️ Hosting & infra
-🔴 Hosting (Vercel, Netlify, Fly, Railway, AWS, …)?
+🔴 Hosting (default: Vercel)?
 🔴 Domein + DNS waar?
 🔴 SSL automatisch?
 🟡 CDN?
 
 ## 🚀 CI/CD
 🔴 Git provider (GitHub, GitLab, …)?
-🔴 CI tool (GitHub Actions, GitLab CI, …)?
+🔴 CI tool (default: Vercel checks + GitHub Actions indien nodig)?
 🔴 Branch-strategie (trunk-based, gitflow, …)?
 🔴 Deploy-trigger (auto on main, manual, tags)?
+🔴 Welke Vercel environments zijn nodig (preview, staging, production)?
 
 ## 📊 Observability
 🔴 Error tracking (Sentry, Highlight, …)?
@@ -49,7 +59,7 @@
 
 ## 🧪 Testing
 🔴 Unit (Vitest, Jest, pytest, …)?
-🔴 E2E (Playwright, Cypress, …)?
+🔴 E2E (default: Playwright)?
 🟡 Visual regression?
 🟡 Coverage-doel?
 

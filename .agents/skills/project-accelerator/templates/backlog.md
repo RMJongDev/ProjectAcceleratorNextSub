@@ -36,11 +36,16 @@
 ---
 
 ## Cross-cutting taken (geen epic)
-- [ ] Project setup (repo, CI, env)
-- [ ] Auth-implementatie
-- [ ] Design-system bootstrap
+- [ ] Project setup (projectnaam, package metadata, Node/pnpm, CI, env)
+- [ ] Supabase project aanmaken en `.env.example`/`.env.local` synchroniseren
+- [ ] Supabase migrations + RLS policies voor MVP-datamodel
+- [ ] Generated Supabase database types bijwerken
+- [ ] Auth-implementatie (login, signup, logout, protected routes, redirect URLs)
+- [ ] App shell en navigatie aanpassen op projectdomein
+- [ ] Design-system bootstrap vanuit fase 2 verwerken in Tailwind/componenten
+- [ ] Playwright smoke tests voor home, login en protected routes
 - [ ] Logging + monitoring inrichten
-- [ ] Deployment pipeline
+- [ ] Vercel deployment pipeline en rollback testen
 
 ## Buiten MVP
 *(Alles met label `Later` — kort gegroepeerd zodat klant ziet wat bewust is uitgesteld)*

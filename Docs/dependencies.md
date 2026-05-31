@@ -41,7 +41,7 @@ Externe tools, MCP servers, skills en repos die dit project (of de Claude-workfl
 - **Wat**: JavaScript runtime — basis voor alles (Next.js, Playwright, Vercel CLI, MCP servers).
 - **Bron**: <https://nodejs.org/>
 - **Install**: via [nvm-windows](https://github.com/coreybutler/nvm-windows) of [volta](https://volta.sh/). Vastleggen via `.nvmrc` in project root.
-- **Versie**: TODO — vul in zodra `.nvmrc` bestaat (richtlijn: huidige LTS).
+- **Versie**: Node 24 (`.nvmrc`) — Active LTS voor nieuwe projecten in 2026.
 - **Scope**: global
 
 ### pnpm
@@ -51,8 +51,33 @@ Externe tools, MCP servers, skills en repos die dit project (of de Claude-workfl
   ```bash
   npm install -g pnpm
   ```
-- **Versie vastleggen**: `"packageManager": "pnpm@x.y.z"` in `package.json`.
+- **Versie vastgelegd**: `"packageManager": "pnpm@11.2.2"` in `package.json`.
 - **Scope**: global
+
+---
+
+## Template runtime — Next/Supabase/Vercel
+
+### Next.js + React
+- **Wat**: App Router frontend/backend runtime voor de template.
+- **Bron**: <https://nextjs.org/docs>
+- **Install**: projectdependency via `pnpm install`.
+- **Versie**: `next@^16.2.6`, `react@^19.2.0`, `react-dom@^19.2.0`.
+- **Scope**: project
+
+### Supabase SSR client
+- **Wat**: Supabase Auth/Postgres client met cookie-based SSR auth.
+- **Bron**: <https://supabase.com/docs/guides/auth/server-side>
+- **Install**: projectdependency via `pnpm install`.
+- **Versie**: `@supabase/ssr@^0.10.3`, `@supabase/supabase-js@^2.106.2`.
+- **Scope**: project
+
+### Tailwind + component primitives
+- **Wat**: stylinglaag voor darkmode-first app shells en shadcn-compatible componenten.
+- **Bron**: <https://tailwindcss.com/> · <https://ui.shadcn.com/>
+- **Install**: projectdependency via `pnpm install`.
+- **Versie**: zie `package.json`.
+- **Scope**: project
 
 ---
 

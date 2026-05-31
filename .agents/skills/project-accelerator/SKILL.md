@@ -5,7 +5,7 @@ description: Drive the end-to-end kickstart of a new software project across fou
 
 # Project Accelerator
 
-Begeleidt Robin door het volledig invullen van een nieuw project-repo. Deze repo is een template die voor elk nieuw project gekloond wordt; vanaf dat moment is de kopie het project-repo en helpt deze skill alle kickstart-bestanden gestructureerd in te vullen via interviews en templates.
+Begeleidt Robin door het volledig invullen van een nieuw project-repo. Deze repo is een Next.js/Supabase/Vercel-template die voor elk nieuw project gekloond wordt; vanaf dat moment is de kopie het project-repo en helpt deze skill alle kickstart-bestanden en de app-skeleton gestructureerd in te vullen via interviews en templates.
 
 ## Quick start
 
@@ -81,8 +81,10 @@ Robin zegt: **"Start nieuw project"** of **"Werk aan de project accelerator"**.
 2. **Open de fase-file.** Lees `phases/<n>-...md` volledig vóór je begint. Daar staan deliverables, volgorde, templates en interview-scripts.
 3. **Voer interviews gegroepeerd uit.** Niet één vraag per beurt — groepeer per categorie en markeer kritiek (🔴) vs optioneel (🟡). Zie het patroon in [interviews/](interviews/).
 4. **Schrijf antwoorden direct naar de juiste `Docs/`-locatie.** Templates in [templates/](templates/) zijn de bron — kopieer de structuur, vul met antwoorden, schrijf naar de bestemming uit het fase-bestand.
-5. **Sluit de fase af met de checklist.** Elke fase heeft een checklist in [checklists/](checklists/). Loop hem expliciet langs voor je doorgaat.
-6. **Edge cases:** geen logo → markeer in styleguide en vraag later op. Klant niet bereikbaar → markeer aannames met `> AANNAME:`. Onbekende tech-keuze → noteer als open punt in `Docs/Specs/voorstel-specs.md`.
+5. **Gebruik de standaard app-template als default.** Voor normale New Default-apps is [references/next-supabase-template.md](references/next-supabase-template.md) leidend: Next.js App Router, Supabase, Vercel, Tailwind, Playwright. Wijk alleen af met expliciete trade-off in `technical-design.md`.
+6. **Houd docs en skeleton synchroon.** Als fase 4 een technische keuze definitief maakt, update dan ook relevante app-bestanden (`src/`, `supabase/`, `.env.example`, `tests/e2e/`) of noteer waarom dat nog niet kan.
+7. **Sluit de fase af met de checklist.** Elke fase heeft een checklist in [checklists/](checklists/). Loop hem expliciet langs voor je doorgaat.
+8. **Edge cases:** geen logo → markeer in styleguide en vraag later op. Klant niet bereikbaar → markeer aannames met `> AANNAME:`. Onbekende tech-keuze → noteer als open punt in `Docs/Specs/voorstel-specs.md`.
 
 ## Conventies
 
@@ -95,6 +97,7 @@ Robin zegt: **"Start nieuw project"** of **"Werk aan de project accelerator"**.
 | Markdown | Voor specs, briefings, designs, backlog |
 | HTML | Alleen voor styleguide en mockups |
 | Tone of voice | Kanaal-afhankelijk — zie [references/house-style.md](references/house-style.md) |
+| App-template | Next.js/Supabase/Vercel default — zie [references/next-supabase-template.md](references/next-supabase-template.md) |
 
 ## Definition of done — per fase
 
@@ -111,6 +114,14 @@ Dit is de verwachte file-structuur nadat Robin alle vier fasen volledig heeft do
 <project-root>/
 ├── AGENTS.md                                  # aangescherpt in fase 2
 ├── README.md
+├── package.json                               # Next/Supabase template-app
+├── .env.example                               # alle vereiste env keys, nooit secrets
+├── src/                                       # Next.js App Router skeleton
+│   ├── app/                                  # routes, layouts, auth, dashboard
+│   ├── components/                           # app shell + UI primitives
+│   └── lib/supabase/                         # client/server/proxy helpers
+├── supabase/                                  # migrations + seed
+├── tests/e2e/                                 # Playwright smoke/regressie
 ├── .claude/
 │   ├── settings.json                          # team-config
 │   ├── settings.local.json                    # persoonlijk (gitignored)
@@ -161,4 +172,4 @@ Legenda: 🟢 fase 1 · 🟠 fase 2/3 · 🔵 fase 4. Elke fase voegt zijn outpu
 - [interviews/](interviews/) — gestructureerde vraagscripts per fase
 - [templates/](templates/) — invul-templates met kopjes en prompts
 - [checklists/](checklists/) — per fase een DoD-check
-- [references/](references/) — house-style en .claude/ setup-referentie
+- [references/](references/) — house-style, .claude/ setup-referentie en Next/Supabase template
