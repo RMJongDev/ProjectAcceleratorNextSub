@@ -13,6 +13,11 @@
 
 ---
 
+## 2026-08-19 - Publieke website pre-launch skill
+- Wat: Gedeelde `public-website-pre-launch` skill toegevoegd met launch-gates voor SEO, conversie, performance, toegankelijkheid, analytics, privacy en QA.
+- Wat: Universele controles gescheiden van conditionele onderdelen zoals local SEO, FAQ's en e-mailcapture.
+- Waarom: Toekomstige publieke websites krijgen een bewijsbare go/no-go-check vóór livegang.
+
 ## 2026-05-31 - Next/Supabase template uitgewerkt
 - Wat: Next.js/Supabase/Vercel app-skeleton toegevoegd met auth routes, Supabase helpers, RLS migration en Playwright smoke tests.
 - Wat: Project Accelerator fase 4, tech-stack interview, templates en build-ready checklist gekoppeld aan de standaard template-stack.
